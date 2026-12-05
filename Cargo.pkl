@@ -12,22 +12,3 @@ const clippy = (Builtins.cargo_clippy) {
     }
 }
 
-const cargo_audit_inner = new Builtins.Step {
-    workspace_indicator = "Cargo.toml"
-    dir = "{{ workspace }}"
-    glob = "**/Cargo.lock"
-    check = "cargo audit"
-}
-const audit = new Config.Group {
-    steps {
-        ["cargo_audit"] = (cargo_audit_inner) {
-            profiles = List("audit", "!sarif")
-        }
-        ["cargo_audit_sarif"] = (cargo_audit_inner) {
-            profiles = List("audit", "sarif")
-            check = super.check + "--format sarif"
-            diagnostic_format = "sarif"
-            diagnostic_tool = "cargo-audit"
-        }
-    }
-}
