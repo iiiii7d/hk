@@ -16,10 +16,23 @@ const check_code = (Builtins.ruff) {
     dir = "{{ workspace }}"
 }
 
-const check_types = new Config.Step {
+const check_types_inner = (Builtins.pyrefly) {
     workspace_indicator = "pyproject.toml"
-    types = Builtins.ruff.types
-    check = "hatch check types"
+    check = "hatch check types -- --force-exclude {{ workspace_files }}"
     dir = "{{ workspace }}"
-    // no support yet :(
 }
+const check_types = new Config.Group {
+    steps {
+        ["check_types"] = (check_types_inner) {
+            profiles = List("!sarif")
+            diagnostic_format = "none"
+        }
+        ["check_types_sarif"] = (check_types_inner) {
+            profiles = List("sarif")
+            check = "hatch check types -- --force-exclude --output-format=sarif --summary=none {{ workspace_files }}"
+            diagnostic_format = "sarif"
+            diagnostic_tool = "pyrefly"
+        }
+    }
+}
+
