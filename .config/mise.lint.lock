@@ -91,32 +91,6 @@ url = "https://github.com/kjanat/actionlint/releases/download/v1.17.1/actionlint
 url_api = "https://api.github.com/repos/kjanat/actionlint/releases/assets/727138066"
 provenance = "github-attestations"
 
-[[tools.hadolint]]
-version = "2.16.0"
-backend = "aqua:hadolint/hadolint"
-specifiers = ["2.16.0"]
-
-[tools.hadolint."platforms.linux-arm64"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.linux-arm64-musl"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.linux-x64"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.linux-x64-musl"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.macos-arm64"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.macos-x64"]
-provenance = "github-attestations"
-
-[tools.hadolint."platforms.windows-x64"]
-provenance = "github-attestations"
-
 [[tools.hk]]
 version = "2.16.0"
 backend = "packslip:github.com/jdx/hk"
