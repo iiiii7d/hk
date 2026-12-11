@@ -25,7 +25,7 @@ const check_types = new Config.Group {
     steps {
         ["check_types"] = (check_types_inner) {
             profiles = List("!sarif")
-            diagnostic_format = "none"
+            diagnostic_format = null
         }
         ["check_types_sarif"] = (check_types_inner) {
             profiles = List("sarif")
