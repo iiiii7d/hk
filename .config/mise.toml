@@ -1,5 +1,5 @@
 [tools]
-pkl = "0.33.1"
+pkl = "0.33.2"
 
 [settings]
 minimum_release_age = "3d"
