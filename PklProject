@@ -1,6 +1,6 @@
 amends "pkl:Project"
 
-local release = "2026.12.18"
+local release = "2026.12.22"
 local hkVersion = "2.18.0"
 
 package {
